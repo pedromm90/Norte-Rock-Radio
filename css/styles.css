@@ -1,4 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root {
+  /* Tipografías */
+  --font-heading: 'Barlow Condensed', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
   /* Paleta tomada del logo de Norte Rock Radio */
   --bg-dark: #141414;
   --bg-deep: #0b0b0b;
@@ -20,16 +26,86 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
 }
 
 body {
+  font-family: var(--font-body);
+  font-weight: 400;
   background-color: var(--bg-dark);
   color: var(--text-main);
   line-height: 1.6;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+/* --- DISTRIBUCIÓN TIPOGRÁFICA ---
+   Títulos principales: Barlow Condensed 800
+   Subtítulos:          Barlow Condensed 700
+   Navegación:          Barlow Condensed 600
+   Texto general:       Inter 400
+   Botones:             Inter 700
+   Indicador LIVE:      Inter 700 */
+h1,
+.page-title,
+.station-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6,
+.about-hero h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.nav-links a,
+.menu-toggle {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+p,
+li,
+span,
+strong,
+em,
+input,
+textarea,
+label,
+.card-body p,
+.page-subtitle,
+.footer-col p,
+.legal-container p,
+.legal-container ul,
+.legal-container li,
+.history-song-details span,
+.track-meta-extra,
+.card-date,
+.footer-bottom {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+button {
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.live-badge {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 /* --- NAVEGACIÓN --- */
