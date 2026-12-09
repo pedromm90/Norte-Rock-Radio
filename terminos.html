@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radio Web</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .legal-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .legal-container h2 {
+      color: var(--primary);
+      font-size: 1.3rem;
+      margin-top: 1.8rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .legal-container p,
+    .legal-container ul {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .legal-container ul {
+      padding-left: 1.5rem;
+    }
+
+    .legal-container li {
+      margin-bottom: 0.4rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="img/logo_norte_rock.png" alt="Norte Rock Radio" class="brand-logo" width="58" height="58">
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="noticias.html">Noticias</a></li>
+        <li><a href="novedades.html">Novedades</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">Términos del Servicio</h1>
+    <p class="page-subtitle">Condiciones generales de uso de Onda Viva FM</p>
+
+    <section class="legal-container">
+      <p>Al acceder y utilizar el sitio web de <strong>Onda Viva FM</strong>, usted acepta cumplir con los presentes
+        Términos del Servicio. Si no está de acuerdo con alguna de estas condiciones, le recomendamos abstenerse de
+        utilizar la plataforma.</p>
+
+      <h2>1. Uso del servicio de transmisión</h2>
+      <p>El reproductor de radio online se ofrece exclusivamente para uso personal, informativo y no comercial. Queda
+        estrictamente prohibida la retransmisión, grabación masiva, distribución o explotación comercial de la señal de
+        audio sin autorización previa por escrito.</p>
+
+      <h2>2. Propiedad intelectual</h2>
+      <p>Todos los logotipos, diseños gráficos, textos de noticias, código fuente y marcas asociadas a <strong>Onda Viva
+          FM</strong> son propiedad de la emisora. Las obras musicales transmitidas pertenecen a sus respectivos
+        autores, intérpretes y sellos discográficos.</p>
+
+      <h2>3. Conducta en formularios y mensajes</h2>
+      <p>Al enviar saludos o peticiones musicales mediante nuestro formulario de contacto, el usuario se compromete a no
+        enviar contenido ofensivo, difamatorio, ilegal o spam.</p>
+
+      <h2>4. Disponibilidad del servicio</h2>
+      <p>Nos esforzamos por mantener la señal en vivo disponible las 24 horas del día; sin embargo, no garantizamos que
+        el servicio esté libre de interrupciones técnicas, labores de mantenimiento o fallos de conectividad externos.
+      </p>
+
+      <h2>5. Modificaciones</h2>
+      <p><strong>Onda Viva FM</strong> se reserva el derecho de actualizar o modificar estos Términos del Servicio en
+        cualquier momento. Los cambios entrarán en vigor inmediatamente después de su publicación en esta página.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="brand">
+          <img src="img/logo_norte_rock.png" alt="Norte Rock Radio" class="brand-logo brand-logo--footer">
+        </a>
+        <p>Transmitiendo la mejor selección musical las 24 horas del día, los 7 días de la semana. Tu compañía digital
+          en cualquier lugar del mundo.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contáctanos</h4>
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="Tu nombre" required>
+          <input type="email" placeholder="Tu correo electrónico" required>
+          <textarea rows="2" placeholder="Pide tu canción o déjanos un saludo..." required></textarea>
+          <button type="submit">Enviar mensaje</button>
+        </form>
+      </div>
+      <div class="footer-col">
+        <h4>Información Legal</h4>
+        <ul class="footer-links">
+          <li><a href="privacidad.html">Políticas de privacidad</a></li>
+          <li><a href="terminos.html">Términos del servicio</a></li>
+          <li><a href="acerca.html">Acerca de la emisora</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Onda Viva FM. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>

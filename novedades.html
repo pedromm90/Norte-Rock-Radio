@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radio Web</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="img/logo_norte_rock.png" alt="Norte Rock Radio" class="brand-logo" width="58" height="58">
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="noticias.html">Noticias</a></li>
+        <li><a href="novedades.html" class="active">Novedades</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">Novedades y Estrenos</h1>
+    <p class="page-subtitle">Nuevos programas, lanzamientos exclusivos y cambios en nuestra parrilla radial.</p>
+
+    <div class="cards-grid">
+      <article class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #2b2b2b, #e11d24);">📻</div>
+        <div class="card-body">
+          <span class="card-tag">Nuevo Programa</span>
+          <h3>Noches de Vinilo y Acústicos</h3>
+          <p>Todos los viernes a partir de las 8:00 PM disfruta de sesiones sin cortes comerciales con clásicos
+            remasterizados.</p>
+          <span class="card-date">Estreno: Este Viernes</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #8a8a8a, #1e1e1e);">💿</div>
+        <div class="card-body">
+          <span class="card-tag">Lanzamiento</span>
+          <h3>Top 20 Semanal: Vota por tu canción favorita</h3>
+          <p>Ya puedes enviar tus mensajes desde nuestro formulario para impulsar tu canción favorita al número uno.</p>
+          <span class="card-date">Actualizado cada Sábado</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #e11d24, #8a8a8a);">🎙️</div>
+        <div class="card-body">
+          <span class="card-tag">Entrevista Exclusiva</span>
+          <h3>Especial con productores independientes</h3>
+          <p>Conversamos sobre cómo se crean los nuevos sonidos electrónicos y pop que rotan en Onda Viva FM.</p>
+          <span class="card-date">Disponible en repetición</span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="brand">
+          <img src="img/logo_norte_rock.png" alt="Norte Rock Radio" class="brand-logo brand-logo--footer">
+        </a>
+        <p>Transmitiendo la mejor selección musical las 24 horas del día, los 7 días de la semana. Tu compañía digital
+          en cualquier lugar del mundo.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contáctanos</h4>
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="Tu nombre" required>
+          <input type="email" placeholder="Tu correo electrónico" required>
+          <textarea rows="2" placeholder="Pide tu canción o déjanos un saludo..." required></textarea>
+          <button type="submit">Enviar mensaje</button>
+        </form>
+      </div>
+      <div class="footer-col">
+        <h4>Información Legal</h4>
+        <ul class="footer-links">
+          <li><a href="privacidad.html">Políticas de privacidad</a></li>
+          <li><a href="terminos.html">Términos del servicio</a></li>
+          <li><a href="acerca.html">Acerca de la emisora</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Onda Viva FM. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>

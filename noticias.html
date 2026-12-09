@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radio Web</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="img/logo_norte_rock.png" alt="Norte Rock Radio" class="brand-logo" width="58" height="58">
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="noticias.html" class="active">Noticias</a></li>
+        <li><a href="novedades.html">Novedades</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">Noticias Musicales y Actualidad</h1>
+    <p class="page-subtitle">Entérate de lo que ocurre en la industria de la música, conciertos y eventos en vivo.</p>
+
+    <div class="cards-grid">
+      <article class="card">
+        <div class="card-banner">🎤</div>
+        <div class="card-body">
+          <span class="card-tag">Conciertos</span>
+          <h3>Gira Latinoamericana confirma nuevas fechas para este año</h3>
+          <p>Los principales estadios de la región recibirán a las bandas más escuchadas de nuestra programación
+            habitual.</p>
+          <span class="card-date">Publicado el 16 de Noviembre, 2026</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #2b2b2b, #b8b8b8);">🎧</div>
+        <div class="card-body">
+          <span class="card-tag">Tecnología</span>
+          <h3>El streaming de audio en alta definición supera los récords de audiencia</h3>
+          <p>Cada vez más oyentes prefieren emisoras digitales con metadatos en tiempo real y calidad cristalina.</p>
+          <span class="card-date">Publicado el 14 de Noviembre, 2026</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #e11d24, #2b2b2b);">🏆</div>
+        <div class="card-body">
+          <span class="card-tag">Premios</span>
+          <h3>Conoce los nominados a mejor álbum alternativo de la temporada</h3>
+          <p>Nuestro equipo de locutores analiza las producciones discográficas que marcaron tendencia este semestre.
+          </p>
+          <span class="card-date">Publicado el 10 de Noviembre, 2026</span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="brand">
+          <img src="img/logo_norte_rock.png" alt="Norte Rock Radio" class="brand-logo brand-logo--footer">
+        </a>
+        <p>Transmitiendo la mejor selección musical las 24 horas del día, los 7 días de la semana. Tu compañía digital
+          en cualquier lugar del mundo.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contáctanos</h4>
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="Tu nombre" required>
+          <input type="email" placeholder="Tu correo electrónico" required>
+          <textarea rows="2" placeholder="Pide tu canción o déjanos un saludo..." required></textarea>
+          <button type="submit">Enviar mensaje</button>
+        </form>
+      </div>
+      <div class="footer-col">
+        <h4>Información Legal</h4>
+        <ul class="footer-links">
+          <li><a href="privacidad.html">Políticas de privacidad</a></li>
+          <li><a href="terminos.html" >Términos del servicio</a></li>
+          <li><a href="acerca.html">Acerca de la emisora</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Onda Viva FM. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>

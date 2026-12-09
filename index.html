@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Norte Rock Radio</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <a href="index.html" class="brand">
+          <img
+            src="img/logo_norte_rock.png"
+            alt="Norte Rock Radio"
+            class="brand-logo"
+            width="58"
+            height="58"
+          />
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          ☰
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="noticias.html">Noticias</a></li>
+          <li><a href="novedades.html">Novedades</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- INFORMACIÓN DE LA EMISORA -->
+       <section class="station-info">
+        <div class="station-logo">
+          <img
+            src="img/logo_norte_rock.png"
+            width="150"
+            height="150"
+            alt="Logo de Norte Rock Radio"
+          />
+        </div>
+
+        <div class="station-details">
+          <h1 class="station-name">Norte Rock Radio</h1>
+          <p class="station-description">
+            Bienvenido a Norte Rock Radio, tu emisora de rock y pop en línea. Disfruta de la mejor música programada para ti, con noticias, novedades de Colombia y el mundo. 
+          </p>
+        </div>
+       </section>
+
+      <!-- REPRODUCTOR ONLINE -->
+      <section
+        class="player-container"
+        aria-label="Reproductor de radio en vivo"
+      >
+        <div class="live-badge"><span class="live-dot"></span> EN VIVO</div>
+
+        <div class="album-art-wrapper" id="albumArtContainer">
+          <!-- Se carga dinámicamente por JS (Carátula o Logo Radial Genérico) -->
+        </div>
+
+        <div class="track-info">
+          <h2 id="trackTitle">Cargando señal...</h2>
+          <p id="trackArtist">Onda Viva FM</p>
+          <div class="track-meta-extra">
+            <span id="trackAlbum">Álbum: --</span>
+            <span id="trackTime">Inicio: --:--</span>
+          </div>
+
+          <!-- Botones para probar cómo actúa el reproductor ante metadatos reales o vacíos -->
+          <div class="demo-controls">
+            <button class="btn-sim" onclick="simularCambioCancion(0)">
+              ▶ Canción con Metadatos 1
+            </button>
+            <button class="btn-sim" onclick="simularCambioCancion(1)">
+              ▶ Canción con Metadatos 2
+            </button>
+            <button class="btn-sim" onclick="simularCambioCancion(2)">
+              ▶ Señal Sin Metadatos (Logo Radial)
+            </button>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <!-- Audio real (Stream público de prueba) -->
+          <audio id="radioStream" preload="none" crossorigin="anonymous">
+            <source src="https://somafm.com" type="audio/mpeg" />
+          </audio>
+
+          <button
+            class="btn-play"
+            id="playPauseBtn"
+            aria-label="Reproducir o pausar"
+          >
+            ▶
+          </button>
+
+          <div class="volume-control">
+            <span>🔊</span>
+            <input
+              type="range"
+              id="volumeSlider"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.8"
+              aria-label="Volumen"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORIAL DE CANCIONES REPRODUCIDAS -->
+      <section class="history-section">
+        <div class="section-header">
+          <h3>Historial de canciones reproducidas</h3>
+          <button class="btn-sim" id="clearHistoryBtn">
+            Limpiar historial
+          </button>
+        </div>
+        <ul class="history-list" id="historyList">
+          <!-- Se llena automáticamente con JavaScript -->
+        </ul>
+      </section>
+    </main>
+
+    <!-- PIE DE PÁGINA DE 3 COLUMNAS -->
+    <footer>
+      <div class="footer-grid">
+        <!-- Columna 1: Logo de la emisora -->
+        <div class="footer-col">
+          <a href="index.html" class="brand">
+            <img
+              src="img/logo_norte_rock.png"
+              alt="Norte Rock Radio"
+              class="brand-logo brand-logo--footer"
+            />
+          </a>
+          <p>
+            Transmitiendo la mejor selección musical las 24 horas del día, los 7
+            días de la semana. Tu compañía digital en cualquier lugar del mundo.
+          </p>
+        </div>
+
+        <!-- Columna 2: Formulario de contacto -->
+        <div class="footer-col">
+          <h4>Contáctanos</h4>
+          <form class="contact-form" id="contactForm">
+            <input type="text" placeholder="Tu nombre" required />
+            <input type="email" placeholder="Tu correo electrónico" required />
+            <textarea
+              rows="2"
+              placeholder="Pide tu canción o déjanos un saludo..."
+              required
+            ></textarea>
+            <button type="submit">Enviar mensaje</button>
+          </form>
+        </div>
+
+        <!-- Columna 3: Links legales e institucionales -->
+        <div class="footer-col">
+          <h4>Información Legal</h4>
+          <ul class="footer-links">
+            <li><a href="privacidad.html">Políticas de privacidad</a></li>
+            <li><a href="terminos.html">Términos del servicio</a></li>
+            <li><a href="acerca.html">Acerca de la emisora</a></li>
+
+            <!-- <a href="#privacidad" onclick="mostrarAviso(event, 'Políticas de Privacidad')">Políticas de privacidad</a> -->
+            <!-- <a href="#terminos" onclick="mostrarAviso(event, 'Términos del Servicio')">Términos del servicio</a> -->
+            <!-- <a href="#acerca" onclick="mostrarAviso(event, 'Acerca de Onda Viva FM')">Acerca de la emisora</a> -->
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Onda Viva FM. Todos los derechos reservados.
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

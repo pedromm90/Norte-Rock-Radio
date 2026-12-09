@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radio Web</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .about-hero {
+      background: linear-gradient(145deg, #242424, #101010);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .about-hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.8rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="img/logo_norte_rock.png" alt="Norte Rock Radio" class="brand-logo" width="58" height="58">
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="noticias.html">Noticias</a></li>
+        <li><a href="novedades.html">Novedades</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">Acerca de Onda Viva FM</h1>
+    <p class="page-subtitle">Conectando emociones a través de la música y la radio digital.</p>
+
+    <section class="about-hero">
+      <h2>Nuestra Historia</h2>
+      <p><strong>Onda Viva FM</strong> nació con el propósito de reinventar la experiencia de escuchar radio, combinando
+        la calidez de la locución tradicional con la tecnología del streaming digital de alta fidelidad.</p>
+      <p>Desde nuestros inicios, nos hemos dedicado a curar una programación variada que incluye éxitos contemporáneos,
+        clásicos inolvidables, cultura musical y espacios informativos diseñados para acompañar a nuestros oyentes en el
+        trabajo, en casa o en movimiento.</p>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-number">24/7</span>
+        <span class="stat-label">Transmisión ininterrumpida en vivo</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">Audio digital cristalino</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">+50K</span>
+        <span class="stat-label">Oyentes mensuales conectados</span>
+      </div>
+    </section>
+
+    <div class="cards-grid">
+      <article class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #2b2b2b, #8a8a8a);">🎯</div>
+        <div class="card-body">
+          <span class="card-tag">Propósito</span>
+          <h3>Nuestra Misión</h3>
+          <p>Brindar entretenimiento, información veraz y compañía musical de primer nivel mediante una plataforma
+            accesible desde cualquier dispositivo en el mundo.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-banner" style="background: linear-gradient(135deg, #e11d24, #2b2b2b);">🚀</div>
+        <div class="card-body">
+          <span class="card-tag">Proyección</span>
+          <h3>Nuestra Visión</h3>
+          <p>Consolidarnos como la emisora online de referencia en innovación tecnológica, interacción con la audiencia
+            y difusión del talento musical emergente.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA DE 3 COLUMNAS -->
+  <footer>
+    <div class="footer-grid">
+      <!-- Columna 1: Logo de la emisora -->
+      <div class="footer-col">
+        <a href="index.html" class="brand">
+          <img src="img/logo_norte_rock.png" alt="Norte Rock Radio" class="brand-logo brand-logo--footer">
+        </a>
+        <p>Transmitiendo la mejor selección musical las 24 horas del día, los 7 días de la semana. Tu compañía digital
+          en cualquier lugar del mundo.</p>
+      </div>
+
+      <!-- Columna 2: Formulario de contacto -->
+      <div class="footer-col">
+        <h4>Contáctanos</h4>
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="Tu nombre" required>
+          <input type="email" placeholder="Tu correo electrónico" required>
+          <textarea rows="2" placeholder="Pide tu canción o déjanos un saludo..." required></textarea>
+          <button type="submit">Enviar mensaje</button>
+        </form>
+      </div>
+
+      <!-- Columna 3: Links legales e institucionales -->
+      <div class="footer-col">
+        <h4>Información Legal</h4>
+        <ul class="footer-links">
+          <li><a href="privacidad.html">Políticas de privacidad</a>
+          </li>
+          <li><a href="terminos.html">Términos del servicio</a></li>
+          <li><a href="acerca.html">Acerca de la emisora</a></li>
+
+          <!-- <a href="#privacidad" onclick="mostrarAviso(event, 'Políticas de Privacidad')">Políticas de privacidad</a> -->
+          <!-- <a href="#terminos" onclick="mostrarAviso(event, 'Términos del Servicio')">Términos del servicio</a> -->
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Onda Viva FM. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>
