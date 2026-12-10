@@ -4,8 +4,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Radio Web</title>
+  <title>Acerca de Norte Rock Radio – Emisora de Rock y Pop en Línea</title>
+  <meta name="description"
+    content="Conoce la historia, misión y visión de Norte Rock Radio: la emisora digital de rock y pop que transmite 24/7 desde Colombia para el mundo.">
+  <meta name="author" content="Norte Rock Radio">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#141414">
+  <link rel="canonical" href="https://pedromm90.github.io/Norte-Rock-Radio/acerca.html">
+
+  <!-- Favicon -->
+  <link rel="icon" href="img/logo_norte_rock.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/logo_norte_rock.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Norte Rock Radio">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Acerca de Norte Rock Radio – Emisora de Rock y Pop en Línea">
+  <meta property="og:description"
+    content="Historia, misión y visión de Norte Rock Radio, la emisora digital de rock y pop disponible 24/7 en todo el mundo.">
+  <meta property="og:url" content="https://pedromm90.github.io/Norte-Rock-Radio/acerca.html">
+  <meta property="og:image" content="https://pedromm90.github.io/Norte-Rock-Radio/img/logo_norte_rock.png">
+  <meta property="og:image:alt" content="Logo de Norte Rock Radio">
+  <meta property="og:image:width" content="1254">
+  <meta property="og:image:height" content="1254">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Acerca de Norte Rock Radio – Emisora de Rock y Pop en Línea">
+  <meta name="twitter:description"
+    content="Historia, misión y visión de Norte Rock Radio, la emisora digital de rock y pop disponible 24/7.">
+  <meta name="twitter:image" content="https://pedromm90.github.io/Norte-Rock-Radio/img/logo_norte_rock.png">
+  <meta name="twitter:image:alt" content="Logo de Norte Rock Radio">
+
+  <!-- Tipografías: preconnect + carga del CSS de fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Datos estructurados: AboutPage + BreadcrumbList -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "AboutPage",
+          "@id": "https://pedromm90.github.io/Norte-Rock-Radio/acerca.html#page",
+          "name": "Acerca de Norte Rock Radio",
+          "url": "https://pedromm90.github.io/Norte-Rock-Radio/acerca.html",
+          "inLanguage": "es-CO",
+          "isPartOf": { "@id": "https://pedromm90.github.io/Norte-Rock-Radio/#website" },
+          "about": { "@id": "https://pedromm90.github.io/Norte-Rock-Radio/#organization" },
+          "description": "Historia, misión y visión de Norte Rock Radio, emisora digital de rock y pop."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://pedromm90.github.io/Norte-Rock-Radio/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Acerca de la emisora",
+              "item": "https://pedromm90.github.io/Norte-Rock-Radio/acerca.html"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
   <style>
     .about-hero {
       background: linear-gradient(145deg, #242424, #101010);
@@ -61,6 +134,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
   <header>
     <nav class="navbar">
@@ -69,14 +143,20 @@
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="index.html">Inicio</a></li>
         <li><a href="noticias.html">Noticias</a></li>
         <li><a href="novedades.html">Novedades</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
+    <nav class="breadcrumbs" aria-label="Migas de pan">
+      <a href="index.html">Inicio</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Acerca de la emisora</span>
+    </nav>
+
     <h1 class="page-title">Acerca de Norte Rock Radio</h1>
     <p class="page-subtitle">Conectando emociones a través de la música y la radio digital.</p>
 
@@ -133,7 +213,8 @@
       <!-- Columna 1: Logo de la emisora -->
       <div class="footer-col">
         <a href="index.html" class="brand">
-          <img src="img/logo_norte_rock.png" alt="Norte Rock Radio" class="brand-logo brand-logo--footer">
+          <img src="img/logo_norte_rock.png" alt="Norte Rock Radio" class="brand-logo brand-logo--footer" width="74"
+            height="74" loading="lazy" decoding="async">
         </a>
         <p>Transmitiendo la mejor selección musical las 24 horas del día, los 7 días de la semana. Tu compañía digital
           en cualquier lugar del mundo.</p>
@@ -141,7 +222,7 @@
 
       <!-- Columna 2: Formulario de contacto -->
       <div class="footer-col">
-        <h4>Contáctanos</h4>
+        <h2>Contáctanos</h2>
         <form class="contact-form" id="contactForm">
           <input type="text" placeholder="Tu nombre" required>
           <input type="email" placeholder="Tu correo electrónico" required>
@@ -152,7 +233,7 @@
 
       <!-- Columna 3: Links legales e institucionales -->
       <div class="footer-col">
-        <h4>Información Legal</h4>
+        <h2>Información Legal</h2>
         <ul class="footer-links">
           <li><a href="privacidad.html">Políticas de privacidad</a>
           </li>

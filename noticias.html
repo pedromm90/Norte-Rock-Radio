@@ -4,11 +4,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Radio Web</title>
+  <title>Noticias Musicales y Actualidad | Norte Rock Radio</title>
+  <meta name="description"
+    content="Noticias musicales en vivo: conciertos, giras, premios y tendencias de la industria. Mantente al día con la actualidad de la música en Norte Rock Radio.">
+  <meta name="author" content="Norte Rock Radio">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#141414">
+  <link rel="canonical" href="https://pedromm90.github.io/Norte-Rock-Radio/noticias.html">
+
+  <!-- Favicon -->
+  <link rel="icon" href="img/logo_norte_rock.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/logo_norte_rock.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Norte Rock Radio">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Noticias Musicales y Actualidad | Norte Rock Radio">
+  <meta property="og:description"
+    content="Conciertos, giras, premios y tendencias de la industria musical: la actualidad de la música en Norte Rock Radio.">
+  <meta property="og:url" content="https://pedromm90.github.io/Norte-Rock-Radio/noticias.html">
+  <meta property="og:image" content="https://pedromm90.github.io/Norte-Rock-Radio/img/logo_norte_rock.png">
+  <meta property="og:image:alt" content="Logo de Norte Rock Radio">
+  <meta property="og:image:width" content="1254">
+  <meta property="og:image:height" content="1254">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Noticias Musicales y Actualidad | Norte Rock Radio">
+  <meta name="twitter:description"
+    content="Conciertos, giras, premios y tendencias de la industria musical en Norte Rock Radio.">
+  <meta name="twitter:image" content="https://pedromm90.github.io/Norte-Rock-Radio/img/logo_norte_rock.png">
+  <meta name="twitter:image:alt" content="Logo de Norte Rock Radio">
+
+  <!-- Tipografías: preconnect + carga del CSS de fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Datos estructurados: CollectionPage + BreadcrumbList -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://pedromm90.github.io/Norte-Rock-Radio/noticias.html#page",
+          "name": "Noticias Musicales y Actualidad",
+          "url": "https://pedromm90.github.io/Norte-Rock-Radio/noticias.html",
+          "inLanguage": "es-CO",
+          "isPartOf": { "@id": "https://pedromm90.github.io/Norte-Rock-Radio/#website" },
+          "about": { "@id": "https://pedromm90.github.io/Norte-Rock-Radio/#organization" },
+          "description": "Noticias de conciertos, giras, premios y tendencias de la industria musical."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://pedromm90.github.io/Norte-Rock-Radio/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Noticias",
+              "item": "https://pedromm90.github.io/Norte-Rock-Radio/noticias.html"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
   <header>
     <nav class="navbar">
@@ -18,13 +92,19 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html">Inicio</a></li>
-        <li><a href="noticias.html" class="active">Noticias</a></li>
+        <li><a href="noticias.html" class="active" aria-current="page">Noticias</a></li>
         <li><a href="novedades.html">Novedades</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
+    <nav class="breadcrumbs" aria-label="Migas de pan">
+      <a href="index.html">Inicio</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Noticias</span>
+    </nav>
+
     <h1 class="page-title">Noticias Musicales y Actualidad</h1>
     <p class="page-subtitle">Entérate de lo que ocurre en la industria de la música, conciertos y eventos en vivo.</p>
 
@@ -33,10 +113,10 @@
         <div class="card-banner">🎤</div>
         <div class="card-body">
           <span class="card-tag">Conciertos</span>
-          <h3>Gira Latinoamericana confirma nuevas fechas para este año</h3>
+          <h2>Gira Latinoamericana confirma nuevas fechas para este año</h2>
           <p>Los principales estadios de la región recibirán a las bandas más escuchadas de nuestra programación
             habitual.</p>
-          <span class="card-date">Publicado el 16 de Noviembre, 2026</span>
+          <time class="card-date" datetime="2026-11-16">Publicado el 16 de Noviembre, 2026</time>
         </div>
       </article>
 
@@ -44,9 +124,9 @@
         <div class="card-banner" style="background: linear-gradient(135deg, #2b2b2b, #b8b8b8);">🎧</div>
         <div class="card-body">
           <span class="card-tag">Tecnología</span>
-          <h3>El streaming de audio en alta definición supera los récords de audiencia</h3>
+          <h2>El streaming de audio en alta definición supera los récords de audiencia</h2>
           <p>Cada vez más oyentes prefieren emisoras digitales con metadatos en tiempo real y calidad cristalina.</p>
-          <span class="card-date">Publicado el 14 de Noviembre, 2026</span>
+          <time class="card-date" datetime="2026-11-14">Publicado el 14 de Noviembre, 2026</time>
         </div>
       </article>
 
@@ -54,10 +134,10 @@
         <div class="card-banner" style="background: linear-gradient(135deg, #e11d24, #2b2b2b);">🏆</div>
         <div class="card-body">
           <span class="card-tag">Premios</span>
-          <h3>Conoce los nominados a mejor álbum alternativo de la temporada</h3>
+          <h2>Conoce los nominados a mejor álbum alternativo de la temporada</h2>
           <p>Nuestro equipo de locutores analiza las producciones discográficas que marcaron tendencia este semestre.
           </p>
-          <span class="card-date">Publicado el 10 de Noviembre, 2026</span>
+          <time class="card-date" datetime="2026-11-10">Publicado el 10 de Noviembre, 2026</time>
         </div>
       </article>
     </div>
@@ -67,13 +147,14 @@
     <div class="footer-grid">
       <div class="footer-col">
         <a href="index.html" class="brand">
-          <img src="img/logo_norte_rock.png" alt="Norte Rock Radio" class="brand-logo brand-logo--footer">
+          <img src="img/logo_norte_rock.png" alt="Norte Rock Radio" class="brand-logo brand-logo--footer" width="74"
+            height="74" loading="lazy" decoding="async">
         </a>
         <p>Transmitiendo la mejor selección musical las 24 horas del día, los 7 días de la semana. Tu compañía digital
           en cualquier lugar del mundo.</p>
       </div>
       <div class="footer-col">
-        <h4>Contáctanos</h4>
+        <h2>Contáctanos</h2>
         <form class="contact-form" id="contactForm">
           <input type="text" placeholder="Tu nombre" required>
           <input type="email" placeholder="Tu correo electrónico" required>
@@ -82,7 +163,7 @@
         </form>
       </div>
       <div class="footer-col">
-        <h4>Información Legal</h4>
+        <h2>Información Legal</h2>
         <ul class="footer-links">
           <li><a href="privacidad.html">Políticas de privacidad</a></li>
           <li><a href="terminos.html" >Términos del servicio</a></li>

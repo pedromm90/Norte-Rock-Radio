@@ -1,0 +1,12 @@
+# robots.txt – Norte Rock Radio
+# https://pedromm90.github.io/Norte-Rock-Radio/
+
+# Todo el sitio es rastreable e indexable.
+# admin.html y 404.html se excluyen del índice con <meta name="robots" content="noindex">
+# (mejor práctica: usar noindex en lugar de bloquear con Disallow, para que Google
+#  pueda leer la etiqueta y no listar esas URLs).
+User-agent: *
+Allow: /
+
+# Mapa del sitio para los rastreadores
+Sitemap: https://pedromm90.github.io/Norte-Rock-Radio/sitemap.xml
