@@ -35,17 +35,19 @@ Proyecto radial, musical y de actualidad.
 ### Cambiar la URL de producción
 
 Todos los enlaces canónicos, Open Graph, JSON-LD, `sitemap.xml` y `robots.txt` apuntan a
-`https://pedromm90.github.io/Norte-Rock-Radio/`. Si despliegas en otro dominio, reemplaza esa
+`https://norte-rock-radio-v-100.vercel.app/`. Si despliegas en otro dominio, reemplaza esa
 cadena en todos los archivos:
 
 ```bash
-grep -rl "pedromm90.github.io/Norte-Rock-Radio" . --include="*.html" --include="*.xml" --include="*.txt" \
-  | xargs sed -i "s|https://pedromm90.github.io/Norte-Rock-Radio|https://TU-DOMINIO.com|g"
+grep -rl "norte-rock-radio-v-100.vercel.app" . --include="*.html" --include="*.xml" --include="*.txt" \
+  | xargs sed -i "s|https://norte-rock-radio-v-100.vercel.app|https://TU-DOMINIO.com|g"
 ```
 
-### Después de desplegar
+### Después de desplegar (Vercel)
 
-1. Sube el sitio a GitHub Pages (o tu hosting) y verifica que `https://TU-DOMINIO/sitemap.xml` responde 200.
+1. Despliega el repositorio en [Vercel](https://vercel.com) como proyecto **estático**
+   (*Framework Preset*: *Other*, *Output Directory*: `.`) y verifica que
+   `https://norte-rock-radio-v-100.vercel.app/sitemap.xml` responde **200**.
 2. Registra el sitio en [Google Search Console](https://search.google.com/search-console) y envía `sitemap.xml`.
 3. Registra también en [Bing Webmaster Tools](https://www.bing.com/webmasters) (incluye la verificación automática con Search Console).
 4. Comparte alguna página en [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) y en [Twitter/X Card Validator](https://cards-dev.twitter.com/validator) para validar las tarjetas.

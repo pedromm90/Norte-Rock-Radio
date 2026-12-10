@@ -2,45 +2,45 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://pedromm90.github.io/Norte-Rock-Radio/</loc>
+    <loc>https://norte-rock-radio-v-100.vercel.app/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pedromm90.github.io/Norte-Rock-Radio/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://norte-rock-radio-v-100.vercel.app/" />
   </url>
   <url>
-    <loc>https://pedromm90.github.io/Norte-Rock-Radio/noticias.html</loc>
+    <loc>https://norte-rock-radio-v-100.vercel.app/noticias.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pedromm90.github.io/Norte-Rock-Radio/noticias.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://norte-rock-radio-v-100.vercel.app/noticias.html" />
   </url>
   <url>
-    <loc>https://pedromm90.github.io/Norte-Rock-Radio/novedades.html</loc>
+    <loc>https://norte-rock-radio-v-100.vercel.app/novedades.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pedromm90.github.io/Norte-Rock-Radio/novedades.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://norte-rock-radio-v-100.vercel.app/novedades.html" />
   </url>
   <url>
-    <loc>https://pedromm90.github.io/Norte-Rock-Radio/acerca.html</loc>
+    <loc>https://norte-rock-radio-v-100.vercel.app/acerca.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pedromm90.github.io/Norte-Rock-Radio/acerca.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://norte-rock-radio-v-100.vercel.app/acerca.html" />
   </url>
   <url>
-    <loc>https://pedromm90.github.io/Norte-Rock-Radio/privacidad.html</loc>
+    <loc>https://norte-rock-radio-v-100.vercel.app/privacidad.html</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pedromm90.github.io/Norte-Rock-Radio/privacidad.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://norte-rock-radio-v-100.vercel.app/privacidad.html" />
   </url>
   <url>
-    <loc>https://pedromm90.github.io/Norte-Rock-Radio/terminos.html</loc>
+    <loc>https://norte-rock-radio-v-100.vercel.app/terminos.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pedromm90.github.io/Norte-Rock-Radio/terminos.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://norte-rock-radio-v-100.vercel.app/terminos.html" />
   </url>
 </urlset>
