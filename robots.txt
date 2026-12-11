@@ -1,5 +1,5 @@
 # robots.txt – Norte Rock Radio
-# https://norte-rock-radio-v-100.vercel.app/
+# https://norterockradiov1.vercel.app/
 
 # Todo el sitio es rastreable e indexable.
 # admin.html y 404.html se excluyen del índice con <meta name="robots" content="noindex">
@@ -9,4 +9,4 @@ User-agent: *
 Allow: /
 
 # Mapa del sitio para los rastreadores
-Sitemap: https://norte-rock-radio-v-100.vercel.app/sitemap.xml
+Sitemap: https://norterockradiov1.vercel.app/sitemap.xml
