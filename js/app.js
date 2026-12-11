@@ -124,26 +124,45 @@ function inicializarReproductor() {
   renderizarHistorial();
   actualizarMetadatos(cancionesDemo[0]);
 
-  // Conexión real con API de metadatos (Ejemplo Icecast/SomaFM)
+  // Conexión real con el servidor Icecast (status-json.xsl)
   obtenerMetadatosEnVivo();
   setInterval(obtenerMetadatosEnVivo, 25000);
 }
 
-// Función para obtener metadatos reales de un servidor de streaming JSON
+// La URL de la señal vive en index.html: <source src="https://.../stream">
+// Los metadatos se leen del MISMO servidor (mismo dominio → mismo CORS)
+function obtenerUrlMetadatos() {
+  const el = document.querySelector("#radioStream source");
+  const stream = el ? el.src : "";
+  if (!stream) return "";
+  return stream.replace(/\/stream\/?$/, "/status-json.xsl");
+}
+
+// Función para obtener metadatos reales del servidor de streaming (JSON de Icecast)
 async function obtenerMetadatosEnVivo() {
+  const url = obtenerUrlMetadatos();
+  if (!url) return;
   try {
-    const response = await fetch("https://somafm.com");
+    const response = await fetch(url);
     if (!response.ok) return;
     const data = await response.json();
-    if (data.songs && data.songs.length > 0) {
-      const actual = data.songs[0];
-      actualizarMetadatos({
-        title: actual.title,
-        artist: actual.artist,
-        album: actual.album,
-        cover: "", // Si la API no trae imagen, mostrará el logo radial genérico
-      });
-    }
+    const fuente = data && data.icestats && data.icestats.source;
+
+    // Sin fuente = nadie está emitiendo → se mantiene la simulación local
+    if (!fuente) return;
+
+    // Icecast entrega "Artista - Título" en un solo campo `title`
+    const bruto = (fuente.title || "").trim();
+    const partes = bruto.split(" - ");
+    const artista = partes.length > 1 ? partes[0].trim() : "";
+    const titulo = partes.length > 1 ? partes.slice(1).join(" - ").trim() : bruto;
+
+    actualizarMetadatos({
+      title: titulo,
+      artist: artista || fuente.server_name || "",
+      album: "",
+      cover: "", // Icecast no envía carátula → se usará el logo radial genérico
+    });
   } catch (error) {
     // Si hay bloqueo CORS o sin conexión, mantiene la simulación local
     console.log("Modo local activo para metadatos.");

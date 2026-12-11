@@ -181,9 +181,12 @@
         </div>
 
         <div class="player-controls">
-          <!-- Audio real (Stream público de prueba) -->
+          <!-- Audio real (señal en vivo desde tu PC — URL generada por ~/iniciar-radio.sh) -->
           <audio id="radioStream" preload="none" crossorigin="anonymous">
-            <source src="https://somafm.com" type="audio/mpeg" />
+            <source
+              src="https://acquire-median-minority-stack.trycloudflare.com/stream"
+              type="audio/mpeg"
+            />
           </audio>
 
           <button
