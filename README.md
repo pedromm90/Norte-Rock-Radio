@@ -22,6 +22,21 @@ Proyecto radial, musical y de actualidad.
 | `404.html` | Página de error (`noindex`) |
 | `sitemap.xml` / `robots.txt` | Archivos para los buscadores |
 
+### Cambiar la URL de la transmisión (stream)
+
+La URL del stream vive en un solo archivo: **`js/stream.js`** (se carga antes que `js/app.js`).
+
+Cada vez que ejecutas `~/iniciar-radio.sh`, Cloudflare genera un túnel nuevo. Copia la URL
+que imprime el script en `STREAM_URL`:
+
+```js
+// js/stream.js
+const STREAM_URL = "https://TU-TUNNEL.trycloudflare.com/stream";
+```
+
+Los metadatos (`status-json.xsl`) y el estado del badge se derivan automáticamente de esa
+misma URL, así que no hay que tocar ningún HTML.
+
 ## SEO aplicado
 
 - **Metadatos por página**: `<title>` único y descriptivo, `meta description`, `meta robots`, `theme-color` y `rel="canonical"`.

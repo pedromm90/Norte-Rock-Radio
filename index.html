@@ -171,12 +171,9 @@
         </div>
 
         <div class="player-controls">
-          <!-- Audio real (señal en vivo desde tu PC — URL generada por ~/iniciar-radio.sh) -->
+          <!-- Audio real: la URL de la señal se lee de js/stream.js (STREAM_URL) -->
           <audio id="radioStream" preload="none" crossorigin="anonymous">
-            <source
-              src="https://replacement-gazette-cricket-kerry.trycloudflare.com/stream"
-              type="audio/mpeg"
-            />
+            <source type="audio/mpeg" />
           </audio>
 
           <div class="transport-controls">
@@ -276,6 +273,7 @@
       </div>
     </footer>
 
+    <script src="js/stream.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>

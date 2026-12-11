@@ -94,15 +94,37 @@ function inicializarReproductor() {
   const stopBtn = document.getElementById("stopBtn");
   const volumeSlider = document.getElementById("volumeSlider");
 
+  // URL de la señal: se lee de js/stream.js (STREAM_URL); si no, del <source>
+  const urlConfigurada =
+    typeof STREAM_URL !== "undefined" && STREAM_URL
+      ? String(STREAM_URL).trim()
+      : "";
   const fuenteEl = audio.querySelector("source");
-  if (fuenteEl) urlStream = fuenteEl.getAttribute("src") || fuenteEl.src || "";
+
+  if (urlConfigurada) {
+    urlStream = urlConfigurada;
+    if (fuenteEl) fuenteEl.setAttribute("src", urlStream);
+  } else if (fuenteEl) {
+    urlStream = fuenteEl.getAttribute("src") || fuenteEl.src || "";
+  }
+
+  if (!urlStream) {
+    console.warn("Sin URL de transmisión: define STREAM_URL en js/stream.js.");
+  } else if (!/^https?:\/\//i.test(urlStream)) {
+    console.warn("STREAM_URL no es una URL válida:", urlStream);
+  }
 
   // Volumen inicial según el valor del slider
   if (volumeSlider) audio.volume = Number(volumeSlider.value);
 
   // Si la fuente fue retirada por el botón de stop, se vuelve a montar
   function reconectarFuente() {
-    if (audio.querySelector("source") || !urlStream) return;
+    if (!urlStream) return;
+    const actual = audio.querySelector("source");
+    if (actual) {
+      if (!actual.getAttribute("src")) actual.setAttribute("src", urlStream);
+      return;
+    }
     const nuevaFuente = document.createElement("source");
     nuevaFuente.setAttribute("src", urlStream);
     nuevaFuente.setAttribute("type", "audio/mpeg");
@@ -355,8 +377,16 @@ async function obtenerMetadatosEnVivo() {
 
     senalDetectada = true;
 
-    // Icecast entrega "Artista - Título" en un solo campo `title`
-    const bruto = (fuente.title || "").trim();
+    // Icecast/Liquidsoap envía "Estación - Artista - Título" en `title`
+    let bruto = (fuente.title || "").trim();
+    const estacion = (fuente.server_name || "").trim();
+    if (
+      estacion &&
+      bruto.toLowerCase().startsWith(estacion.toLowerCase() + " - ")
+    ) {
+      bruto = bruto.slice(estacion.length + 3).trim();
+    }
+
     const partes = bruto.split(" - ");
     const artista = partes.length > 1 ? partes[0].trim() : "";
     const titulo = partes.length > 1 ? partes.slice(1).join(" - ").trim() : bruto;
