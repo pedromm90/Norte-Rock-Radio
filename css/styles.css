@@ -291,6 +291,30 @@ main {
   animation: pulse 1.5s infinite;
 }
 
+/* Estado: la señal se está cargando (buffering / primer play) */
+.live-badge--loading {
+  background: rgba(245, 158, 11, 0.16);
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.live-badge--loading .live-dot {
+  background: #f59e0b;
+  animation-duration: 0.8s;
+}
+
+/* Estado: sin señal (desconectado, detenido o en pausa) */
+.live-badge--offline {
+  background: rgba(163, 163, 163, 0.14);
+  color: var(--text-muted);
+  border-color: rgba(163, 163, 163, 0.35);
+}
+
+.live-badge--offline .live-dot {
+  background: var(--text-muted);
+  animation: none;
+}
+
 @keyframes pulse {
   0% {
     transform: scale(0.95);
@@ -379,6 +403,76 @@ main {
   background: var(--primary-dark);
 }
 
+/* Efecto de cargando: aparece al hacer clic en play mientras llega la señal */
+.btn-play.btn-play--loading {
+  position: relative;
+  color: transparent;
+  cursor: progress;
+  animation: playGlow 1.2s ease-in-out infinite;
+}
+
+.btn-play.btn-play--loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes playGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 12px var(--primary-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 28px var(--primary-glow);
+  }
+}
+
+/* Fila de transporte: play + stop lado a lado */
+.transport-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.btn-stop {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.btn-stop:hover {
+  transform: scale(1.08);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
 .volume-control {
   display: flex;
   align-items: center;
@@ -390,29 +484,6 @@ main {
   width: 90px;
   accent-color: var(--primary);
   cursor: pointer;
-}
-
-.demo-controls {
-  margin-top: 1rem;
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.btn-sim {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border-color);
-  color: var(--text-muted);
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.btn-sim:hover {
-  background: var(--primary);
-  color: white;
 }
 
 /* --- HISTORIAL DE CANCIONES --- */
@@ -795,8 +866,7 @@ footer {
     height: 150px;
   }
 
-  .track-meta-extra,
-  .demo-controls {
+  .track-meta-extra {
     justify-content: center;
   }
 

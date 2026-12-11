@@ -60,80 +60,277 @@ function mostrarAviso(event, titulo) {
 // ==========================================
 // 3. REPRODUCTOR, METADATOS E HISTORIAL
 // ==========================================
-const cancionesDemo = [
-  {
-    title: "Midnight City",
-    artist: "M83",
-    album: "Hurry Up, We're Dreaming",
-    cover: "https://unsplash.com",
-  },
-  {
-    title: "Solaris Groove",
-    artist: "L'Impératrice",
-    album: "Tako Tsubo",
-    cover: "https://unsplash.com",
-  },
-  {
-    // Caso SIN METADATOS: Activa el logo genérico radial
-    title: "",
-    artist: "",
-    album: "",
-    cover: "",
-  },
-];
+
+// Estados del badge y de la información mostrada en el reproductor
+const ESTADO = {
+  EN_VIVO: "en-vivo",
+  CARGANDO: "cargando",
+  SIN_SENAL: "sin-senal",
+};
+
+const TEXTO_ESTADO = {
+  "en-vivo": "EN VIVO",
+  cargando: "CARGANDO...",
+  "sin-senal": "SIN SEÑAL",
+};
+
+// Si la señal tarda demasiado en llegar, se declara desconectada
+const TIEMPO_MAX_CARGA = 15000;
+
+let estadoSenal = ESTADO.CARGANDO; // Al abrir la página se está cargando
+let ultimoTrack = null; // Últimos metadatos recibidos del servidor
+let senalDetectada = null; // null = sin verificar, true/false tras consultar Icecast
+let reproduciendo = false; // El audio está emitiendo sonido
+let cargandoSenal = false; // Se pidió reproducir y aún no llega la señal
+let detenido = false; // El usuario detuvo la transmisión por completo
+let errorLocal = false; // El <audio> reportó error (stream caído o inválido)
+let urlStream = ""; // URL real de la señal (leída desde index.html)
+let timeoutCarga = null;
+let intentoReproduccion = 0; // Número de intento de play (evita carreras)
 
 function inicializarReproductor() {
   const audio = document.getElementById("radioStream");
   const playPauseBtn = document.getElementById("playPauseBtn");
+  const stopBtn = document.getElementById("stopBtn");
   const volumeSlider = document.getElementById("volumeSlider");
-  const clearHistoryBtn = document.getElementById("clearHistoryBtn");
 
-  let isPlaying = false;
+  const fuenteEl = audio.querySelector("source");
+  if (fuenteEl) urlStream = fuenteEl.getAttribute("src") || fuenteEl.src || "";
+
+  // Volumen inicial según el valor del slider
+  if (volumeSlider) audio.volume = Number(volumeSlider.value);
+
+  // Si la fuente fue retirada por el botón de stop, se vuelve a montar
+  function reconectarFuente() {
+    if (audio.querySelector("source") || !urlStream) return;
+    const nuevaFuente = document.createElement("source");
+    nuevaFuente.setAttribute("src", urlStream);
+    nuevaFuente.setAttribute("type", "audio/mpeg");
+    audio.appendChild(nuevaFuente);
+  }
+
+  // Play: pide la señal y muestra el estado CARGANDO hasta que suene
+  function iniciarReproduccion() {
+    reconectarFuente();
+    const miIntento = ++intentoReproduccion;
+    detenido = false;
+    errorLocal = false;
+    cargandoSenal = true;
+    iniciarCargaSenal();
+    sincronizarBotonPlay(); // Muestra el efecto de cargando
+
+    try {
+      audio.load();
+    } catch (error) {
+      // Algunos navegadores lanzan si aún no hay recursos que cargar
+    }
+
+    audio
+      .play()
+      .then(() => {
+        if (intentoReproduccion !== miIntento) return;
+        reproduciendo = true;
+        cargandoSenal = false;
+        cambiarEstadoSenal(ESTADO.EN_VIVO);
+      })
+      .catch((error) => {
+        // Otro intento de reproducción reemplazó a este: se ignora
+        if (intentoReproduccion !== miIntento) return;
+
+        reproduciendo = false;
+        cargandoSenal = false;
+        sincronizarBotonPlay();
+        console.log(
+          "No fue posible reproducir la señal:",
+          error ? error.name : "desconocido",
+        );
+
+        if (error && error.name === "NotAllowedError") {
+          // Política de autoplay: el usuario debe volver a hacer clic
+          alert("Haz clic nuevamente para iniciar la transmisión de audio.");
+          cambiarEstadoSenal(
+            senalDetectada === false ? ESTADO.SIN_SENAL : ESTADO.EN_VIVO,
+          );
+        } else {
+          // La señal no llegó a sonar (stream caído, inválido o bloqueado)
+          cambiarEstadoSenal(ESTADO.SIN_SENAL);
+        }
+      });
+  }
+
+  // Pausa: detiene el sonido pero mantiene viva la señal
+  function pausarReproduccion() {
+    audio.pause();
+    reproduciendo = false;
+    cargandoSenal = false;
+    sincronizarBotonPlay();
+
+    // Si aún no sonaba (clic para cancelar la carga), se resuelve el estado
+    if (estadoSenal === ESTADO.CARGANDO) {
+      cambiarEstadoSenal(
+        senalDetectada === true ? ESTADO.EN_VIVO : ESTADO.SIN_SENAL,
+      );
+    }
+  }
+
+  // Stop: corta la transmisión por completo (retira la fuente del stream)
+  function detenerTransmision() {
+    clearTimeout(timeoutCarga);
+    try {
+      audio.pause();
+    } catch (error) {
+      // Sin reproducción activa
+    }
+
+    const fuente = audio.querySelector("source");
+    if (fuente) fuente.remove();
+    audio.removeAttribute("src");
+    try {
+      audio.load();
+    } catch (error) {
+      // Estado vacío: no hay nada que cargar
+    }
+
+    reproduciendo = false;
+    cargandoSenal = false;
+    detenido = true;
+    errorLocal = false;
+    sincronizarBotonPlay();
+    cambiarEstadoSenal(ESTADO.SIN_SENAL);
+  }
 
   // Control Play / Pause
   playPauseBtn.addEventListener("click", () => {
-    if (!isPlaying) {
-      audio
-        .play()
-        .then(() => {
-          isPlaying = true;
-          playPauseBtn.textContent = "⏸";
-        })
-        .catch(() => {
-          alert("Haz clic nuevamente para iniciar la transmisión de audio.");
-        });
+    if (reproduciendo) {
+      pausarReproduccion();
     } else {
-      audio.pause();
-      isPlaying = false;
-      playPauseBtn.textContent = "▶";
+      iniciarReproduccion();
     }
   });
+
+  // Control Stop: detiene la transmisión por completo
+  if (stopBtn) {
+    stopBtn.addEventListener("click", detenerTransmision);
+  }
 
   // Control de Volumen
   volumeSlider.addEventListener("input", (e) => {
     audio.volume = e.target.value;
   });
 
-  // Botón limpiar historial
-  clearHistoryBtn.addEventListener("click", () => {
-    localStorage.removeItem("radioHistory");
-    renderizarHistorial();
+  // --- EVENTOS DEL AUDIO: mantienen el badge y el botón sincronizados ---
+  audio.addEventListener("waiting", () => {
+    // Buffering: la señal dejó de llegar un momento (se conserva el botón ⏸)
+    if (reproduciendo || cargandoSenal) iniciarCargaSenal();
   });
 
-  // Cargar historial guardado y primera canción
+  audio.addEventListener("stalled", () => {
+    if (reproduciendo || cargandoSenal) iniciarCargaSenal();
+  });
+
+  audio.addEventListener("loadstart", () => {
+    if (cargandoSenal) iniciarCargaSenal();
+  });
+
+  audio.addEventListener("playing", () => {
+    clearTimeout(timeoutCarga);
+    reproduciendo = true;
+    cargandoSenal = false;
+    detenido = false;
+    errorLocal = false;
+    cambiarEstadoSenal(ESTADO.EN_VIVO);
+  });
+
+  audio.addEventListener("pause", () => {
+    if (reproduciendo) {
+      reproduciendo = false;
+      sincronizarBotonPlay();
+    }
+  });
+
+  // Captura (true): los errores del <source> no burbujean hasta el <audio>
+  audio.addEventListener(
+    "error",
+    () => {
+      // La señal se cayó o la URL del stream dejó de responder
+      clearTimeout(timeoutCarga);
+      reproduciendo = false;
+      cargandoSenal = false;
+      errorLocal = true;
+      sincronizarBotonPlay();
+      cambiarEstadoSenal(ESTADO.SIN_SENAL);
+    },
+    true,
+  );
+
+  // Cargar historial guardado y estado inicial: la señal aún se está cargando
   renderizarHistorial();
-  actualizarMetadatos(cancionesDemo[0]);
+  iniciarCargaSenal();
 
   // Conexión real con el servidor Icecast (status-json.xsl)
   obtenerMetadatosEnVivo();
   setInterval(obtenerMetadatosEnVivo, 25000);
 }
 
+// Sincroniza el botón play: icono ▶/⏸ y efecto de cargando
+function sincronizarBotonPlay() {
+  const btn = document.getElementById("playPauseBtn");
+  if (!btn) return;
+
+  // Efecto de carga mientras se conecta la señal o durante un buffering
+  const enCarga =
+    cargandoSenal || (estadoSenal === ESTADO.CARGANDO && reproduciendo);
+
+  btn.classList.toggle("btn-play--loading", enCarga);
+  btn.setAttribute("aria-busy", enCarga ? "true" : "false");
+  btn.textContent = reproduciendo ? "⏸" : "▶";
+}
+
+// Cambia el estado del badge y el texto del reproductor
+function cambiarEstadoSenal(nuevoEstado) {
+  if (nuevoEstado === estadoSenal) {
+    renderizarTrack();
+    return;
+  }
+
+  estadoSenal = nuevoEstado;
+  clearTimeout(timeoutCarga);
+
+  const badge = document.getElementById("liveBadge");
+  const badgeText = document.getElementById("liveBadgeText");
+
+  if (badge && badgeText) {
+    badge.classList.remove("live-badge--loading", "live-badge--offline");
+    if (nuevoEstado === ESTADO.CARGANDO) {
+      badge.classList.add("live-badge--loading");
+    } else if (nuevoEstado === ESTADO.SIN_SENAL) {
+      badge.classList.add("live-badge--offline");
+    }
+    badgeText.textContent = TEXTO_ESTADO[nuevoEstado];
+  }
+
+  renderizarTrack();
+}
+
+// Marca la señal como en carga (play recién pulsado o buffering)
+function iniciarCargaSenal() {
+  cambiarEstadoSenal(ESTADO.CARGANDO);
+
+  clearTimeout(timeoutCarga);
+  timeoutCarga = setTimeout(() => {
+    // Si tras el tiempo máximo no llegó nada, no hay señal
+    if (estadoSenal === ESTADO.CARGANDO) {
+      reproduciendo = false;
+      cargandoSenal = false;
+      cambiarEstadoSenal(ESTADO.SIN_SENAL);
+    }
+  }, TIEMPO_MAX_CARGA);
+}
+
 // La URL de la señal vive en index.html: <source src="https://.../stream">
 // Los metadatos se leen del MISMO servidor (mismo dominio → mismo CORS)
 function obtenerUrlMetadatos() {
-  const el = document.querySelector("#radioStream source");
-  const stream = el ? el.src : "";
+  const stream = urlStream || "";
   if (!stream) return "";
   return stream.replace(/\/stream\/?$/, "/status-json.xsl");
 }
@@ -148,8 +345,15 @@ async function obtenerMetadatosEnVivo() {
     const data = await response.json();
     const fuente = data && data.icestats && data.icestats.source;
 
-    // Sin fuente = nadie está emitiendo → se mantiene la simulación local
-    if (!fuente) return;
+    // Sin fuente = nadie está emitiendo → la señal está desconectada
+    if (!fuente) {
+      senalDetectada = false;
+      errorLocal = false;
+      cambiarEstadoSenal(ESTADO.SIN_SENAL);
+      return;
+    }
+
+    senalDetectada = true;
 
     // Icecast entrega "Artista - Título" en un solo campo `title`
     const bruto = (fuente.title || "").trim();
@@ -163,49 +367,87 @@ async function obtenerMetadatosEnVivo() {
       album: "",
       cover: "", // Icecast no envía carátula → se usará el logo radial genérico
     });
-  } catch (error) {
-    // Si hay bloqueo CORS o sin conexión, mantiene la simulación local
-    console.log("Modo local activo para metadatos.");
-  }
-}
 
-// Permite probar manualmente los estados desde los botones de la interfaz
-function simularCambioCancion(indice) {
-  actualizarMetadatos(cancionesDemo[indice]);
+    // Si no hay reproducción en curso y no se pidió stop, la emisora está en vivo.
+    // Durante un buffering (CARGANDO con audio activo) no se fuerza el estado.
+    if (
+      !detenido &&
+      !errorLocal &&
+      !cargandoSenal &&
+      (estadoSenal === ESTADO.SIN_SENAL ||
+        (estadoSenal === ESTADO.CARGANDO && !reproduciendo))
+    ) {
+      cambiarEstadoSenal(ESTADO.EN_VIVO);
+    }
+  } catch (error) {
+    // Si hay bloqueo CORS o sin conexión, se mantiene el estado actual
+    console.log("No fue posible consultar los metadatos del stream.");
+  }
 }
 
 // Actualiza la UI y verifica si existen metadatos
 function actualizarMetadatos(track) {
+  ultimoTrack = track || null;
+  renderizarTrack();
+}
+
+// Pinta la información del reproductor según el estado actual de la señal
+function renderizarTrack() {
   const titleEl = document.getElementById("trackTitle");
   const artistEl = document.getElementById("trackArtist");
   const albumEl = document.getElementById("trackAlbum");
   const timeEl = document.getElementById("trackTime");
   const artContainer = document.getElementById("albumArtContainer");
+  if (!titleEl || !artistEl || !albumEl || !timeEl || !artContainer) return;
 
-  // Verificar si la canción tiene metadatos válidos
-  const tieneMetadatos = track && track.title && track.title.trim() !== "";
+  // El botón play refleja siempre el estado actual de la señal
+  sincronizarBotonPlay();
 
-  const tituloFinal = tieneMetadatos
-    ? track.title
-    : "Transmisión en Vivo - Sin Metadatos";
-  const artistaFinal =
-    track && track.artist && track.artist.trim() !== ""
-      ? track.artist
-      : "Onda Viva FM (Señal Continua)";
-  const albumFinal =
-    track && track.album && track.album.trim() !== ""
-      ? track.album
-      : "Programa General";
+  const track = ultimoTrack;
+  const tieneMetadatos = !!(track && track.title && track.title.trim() !== "");
+
+  let tituloFinal;
+  let artistaFinal = "Norte Rock Radio";
+  let albumFinal = "";
+
+  if (estadoSenal === ESTADO.EN_VIVO) {
+    tituloFinal = tieneMetadatos
+      ? track.title
+      : "Transmisión en Vivo - Sin Metadatos";
+    if (track && track.artist && track.artist.trim() !== "") {
+      artistaFinal = track.artist;
+    }
+    if (track && track.album && track.album.trim() !== "") {
+      albumFinal = track.album;
+    }
+  } else if (estadoSenal === ESTADO.CARGANDO) {
+    // Sin información hasta que la señal llegue
+    tituloFinal = "Cargando señal...";
+  } else {
+    // Desconectado / detenido
+    tituloFinal = "Sin Señal";
+  }
 
   titleEl.textContent = tituloFinal;
   artistEl.textContent = artistaFinal;
-  albumEl.textContent = `Álbum: ${albumFinal}`;
+  albumEl.textContent = albumFinal ? `Álbum: ${albumFinal}` : "Álbum: --";
 
   // Si hay carátula válida se muestra; si no, se inserta el logo radial genérico
-  if (tieneMetadatos && track.cover && track.cover.trim() !== "") {
+  if (
+    estadoSenal === ESTADO.EN_VIVO &&
+    tieneMetadatos &&
+    track.cover &&
+    track.cover.trim() !== ""
+  ) {
     artContainer.innerHTML = `<img src="${track.cover}" alt="Carátula de ${tituloFinal}" onerror="this.parentElement.innerHTML = GENERIC_RADIO_LOGO;">`;
   } else {
     artContainer.innerHTML = GENERIC_RADIO_LOGO;
+  }
+
+  // Sin señal activa no se registra nada en el historial
+  if (estadoSenal !== ESTADO.EN_VIVO) {
+    timeEl.textContent = "Inicio: --:--";
+    return;
   }
 
   // Obtener Fecha y Hora actual

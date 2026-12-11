@@ -152,7 +152,10 @@
         class="player-container"
         aria-label="Reproductor de radio en vivo"
       >
-        <div class="live-badge"><span class="live-dot"></span> EN VIVO</div>
+        <div class="live-badge live-badge--loading" id="liveBadge">
+          <span class="live-dot"></span>
+          <span id="liveBadgeText">CARGANDO...</span>
+        </div>
 
         <div class="album-art-wrapper" id="albumArtContainer">
           <!-- Se carga dinámicamente por JS (Carátula o Logo Radial Genérico) -->
@@ -165,19 +168,6 @@
             <span id="trackAlbum">Álbum: --</span>
             <span id="trackTime">Inicio: --:--</span>
           </div>
-
-          <!-- Botones para probar cómo actúa el reproductor ante metadatos reales o vacíos -->
-          <div class="demo-controls">
-            <button class="btn-sim" onclick="simularCambioCancion(0)">
-              ▶ Canción con Metadatos 1
-            </button>
-            <button class="btn-sim" onclick="simularCambioCancion(1)">
-              ▶ Canción con Metadatos 2
-            </button>
-            <button class="btn-sim" onclick="simularCambioCancion(2)">
-              ▶ Señal Sin Metadatos (Logo Radial)
-            </button>
-          </div>
         </div>
 
         <div class="player-controls">
@@ -189,13 +179,24 @@
             />
           </audio>
 
-          <button
-            class="btn-play"
-            id="playPauseBtn"
-            aria-label="Reproducir o pausar"
-          >
-            ▶
-          </button>
+          <div class="transport-controls">
+            <button
+              class="btn-play"
+              id="playPauseBtn"
+              aria-label="Reproducir o pausar"
+            >
+              ▶
+            </button>
+
+            <button
+              class="btn-stop"
+              id="stopBtn"
+              aria-label="Detener la transmisión"
+              title="Detener transmisión"
+            >
+              ⏹
+            </button>
+          </div>
 
           <div class="volume-control">
             <span>🔊</span>
@@ -216,9 +217,6 @@
       <section class="history-section">
         <div class="section-header">
           <h3>Historial de canciones reproducidas</h3>
-          <button class="btn-sim" id="clearHistoryBtn">
-            Limpiar historial
-          </button>
         </div>
         <ul class="history-list" id="historyList">
           <!-- Se llena automáticamente con JavaScript -->
